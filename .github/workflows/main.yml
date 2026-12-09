@@ -4,7 +4,7 @@ on:
   schedule:
     # UTC 01:00 = 北京时间每天工作日早上 09:00
     - cron: '0 1 * * 1-5'
-  # 支持在网页上随时手动点击运行
+  # 支持在网页上随时手动点击立即运行
   workflow_dispatch:
 
 jobs:
@@ -29,6 +29,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends fonts-wqy-zenhei fonts-dejavu-core
           pip install --no-cache-dir Pillow
 
-      - name: Execute Daily Report & Push to Feishu
+      - name: Unzip Project & Push to Feishu
         run: |
+          unzip -o feishu_daily_recruitment_github_actions.zip
           python3 daily_report/feishu_bot.py
