@@ -3,7 +3,7 @@ name: Daily Feishu Recruitment Report
 on:
   schedule:
     # UTC 01:00 = 北京时间每天工作日早上 09:00
-    - cron: '0 1 * * 1-5'
+    - cron: '15 1 * * 1'
   # 支持在网页上随时手动点击立即运行
   workflow_dispatch:
 
